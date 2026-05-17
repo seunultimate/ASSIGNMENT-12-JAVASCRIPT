@@ -51,6 +51,30 @@ blogApp.get('/posts:id', (req, res)=>{
         res.status(200).json({ success: true, message: 'Post exist', data:post})
 })
 
+//update post
+blogApp.put('/posts:id', (req, res) =>{
+    const postId = parseInt(req.params.id);
+    const {title, content} = req.body;
+    const post = posts.findIndex(post => post.id === postId);
+    if(!post){
+        return res.status(404).json({success: false, message: 'Post not found'})
+    }
+    if (title) { post.title = title}
+    if (content) { post.content = content}
+    res.status(200).json({success: true, message: 'Post updated successfully', data: posts})
+})
+
+
+//Delete post
+blogApp.delete('/posts:id', (req, res) =>{
+    const postId = parseInt(req.params.id);
+    const postIndex = posts.findIndex(post => post.id === postId);
+    if(postIndex === -1){
+        return res.status(404).json({success: false, message: 'Post not found'})
+    }
+    const deletedPost = posts.splice(postIndex, 1);
+    res.status(200).json({success: true, message: 'Post deleted successfully', data: deletedPost})
+});
 
 
 
